@@ -53,6 +53,13 @@ def main() -> int:
 
     categories = {}
     for name, genre_id in GENRES.items():
+        # ジャンルID未確定（None）のカテゴリは取得しない。
+        # genreIdなしで呼ぶと総合ランキングが返るため、そのまま
+        # 「もつ鍋」「一人用」として保存すると誤表示になる。
+        # 「総合」だけは意図的にジャンル未指定で取得する。
+        if name != "総合" and not genre_id:
+            print(f"ジャンルID未確定のため「{name}」をスキップします", file=sys.stderr)
+            continue
         raw = fetch_ranking(app_id, access_key, affiliate_id, genre_id)
         items = []
         for entry in raw.get("Items", [])[:TOP_N]:
