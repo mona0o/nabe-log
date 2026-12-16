@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Sitemap のURLは pages.dev の公開URLが決まってから差し替える
